@@ -9,9 +9,9 @@
 //    tanda akhir datas n, tekelubang ng, rejenjung r (atas), tekelungau w (bawah), tekelingai ai/y dan keleniah h (sejajar).
 //  • Nengen mematikan vokal huruf. Tidak ada pasangan.
 //  • Pada suku tertutup (huruf + huruf bernengen), tanda vokal pindah ke antara kedua huruf: tip = ta ·i· pa nengen.
-//  • Bila tanda vokal atas bertemu tanda konsonan atas, tanda konsonan lebih dekat ke huruf dan vokal dinaikkan.
+//  • Tanda vokal atas ditulis di kiri dan tanda konsonan atas di kanan huruf, jadi keduanya tidak bertumpuk.
 // Aksara ini BELUM ada di Unicode (usulan blok U+1E700). Di sini dipakai Area Penggunaan Pribadi U+E200–U+E234
-// dengan urutan yang sama, dan hanya tampil dengan font Pesagi. Angka dan tanda baca Latin tetap.
+// dengan urutan yang sama, dan hanya tampil dengan font Pesagi (turunan font Lampung karya Ridwan Maulana (Writing Tradition Project)). Angka dan tanda baca Latin tetap.
 (function (root) {
   const HURUF = ['a', 'ka', 'ga', 'nga', 'ca', 'ja', 'nya', 'ta', 'da', 'na', 'pa', 'ba', 'ma', 'ya', 'ra', 'la', 'wa', 'sa', 'ha'];
   const U = n => String.fromCharCode(n);
@@ -52,10 +52,9 @@
   const konsonan = u => !!u && !vokal(u) && /^[a-z]+$/.test(u);
   const bakuK = u => (u === 'gh' || u === 'kh') ? 'r' : u === 'sy' ? 's' : u;
 
-  // Tulis satu suku: huruf induk + tanda vokal + tanda konsonan (vokal atas dinaikkan bila ada konsonan atas)
+  // Tulis satu suku: huruf induk + tanda vokal + tanda konsonan (font menaruh vokal atas di kiri, konsonan atas di kanan)
   function tandaVokal(v, akhir) {
     if (v === 'a') return '';
-    if (ATAS_V.includes(v) && ATAS_K.includes(akhir)) return TINGGI[v];
     return TANDA[v];
   }
 
@@ -110,7 +109,6 @@
       } else {
         let a = awalan + induk + tandaVokal(v, akhir), k = ketAwal + kInduk + kv;
         if (akhir) { a += TANDA[akhir]; k += ' + ' + NAMA[akhir]; }
-        if (akhir && ATAS_V.includes(v) && ATAS_K.includes(akhir)) k += ' (tanda vokal dinaikkan)';
         seg.push({ a, l, k });
       }
       i += n + lebar;

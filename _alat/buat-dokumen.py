@@ -28,7 +28,7 @@ rep('content="#1b1513" media="(prefers-color-scheme: dark)"', 'content="#1a100c"
 rep('<link rel="preload" href="../fonts/NotoSansKawi-VF.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="../fonts/Pesagi-Regular.woff2" as="font" type="font/woff2" crossorigin>')
 rep("@font-face{font-family:'Aksara Kawi';src:url('../fonts/NotoSansKawi-VF.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20,U+A0,U+200B-200D,U+25CC,U+11F00-11F5F}",
-    "@font-face{font-family:'Aksara Lampung';src:url('../fonts/Pesagi-Regular.woff2') format('woff2');font-weight:400 700;font-display:swap;size-adjust:170%;unicode-range:U+E200-E234}")
+    "@font-face{font-family:'Aksara Lampung';src:url('../fonts/Pesagi-Regular.woff2') format('woff2');font-weight:400 700;font-display:swap;size-adjust:115%;unicode-range:U+E200-E234}")
 # Palet emas siger dan marun tapis dari halaman alih aksara Lampung
 for a, b in [('--hero:light-dark(#ece4dc,#1b1513);--g1:light-dark(#cfa48a,#7d5444);', '--hero:light-dark(#f3ead7,#1a140b);--g1:light-dark(#d9bf86,#5a4520);'),
              ('--aksen:light-dark(#a24e2a,#eaa27c);--aksen-ink:light-dark(#ffffff,#1d110c);', '--aksen:light-dark(#8a5a00,#e9b949);--aksen-ink:light-dark(#ffffff,#221a0c);'),

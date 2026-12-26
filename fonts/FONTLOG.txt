@@ -1,0 +1,51 @@
+FONTLOG untuk font LampungFamily 
+
+Berkas ini menyediakan informasi rinci mengenai perangkat lunak font LampungFamily.
+Informasi ini harus didistribusikan bersama berkas font LampungFamily maupun karya turunannya.
+
+Informasi Dasar
+
+LampungFamily merupakan font berbasis ANSI yang mendukung bahasa-bahasa Nusantara dengan menggunakan slot Unicode Latin untuk ditempati glif aksara daerah.
+
+Dokumentasi dapat Anda temukan di:
+instagram.com/writingtradition.id
+bit.ly/Font_MenulisTradisi
+
+Untuk berkontribusi dalam proyek ini sila hubungi
+ridwanmaul768@gmail.com
+writingtradition.id@gmail.com
+
+Changelog
+
+24 Jan 2023 (Ridwan Maulana)LampungFamily versi 1.0.4
+- Rilis ulang dalam lisensi Open Font
+
+Mengetahui,
+
+Bila Anda membuat modifikasi atas berkas font ini, tambahkanlah nama Anda (N), surel (E), Website (jika ada) (W), dan deskripsi (D). Daftar ini disusun berdasarkan alfabet.
+
+N: Ridwan Maulana
+E: ridwanmaul768@gmail.com
+W: writingtradition.blogspot.com
+D: Pencipta & pendesain glif awal
+
+Writing Tradition Project adalah proyek penyediaan font aksara-aksara Nusantara yang masih minim pengembangan.
+
+---------------------------------------------------------------------------
+Catatan Versi Modifikasi: Pesagi
+
+Pesagi adalah Versi Modifikasi dari LampungFamily (Lampung-Regular 1.0.4) di atas,
+dibuat untuk situs https://aksara.terus.in/lampung/. Karena "Lampung" adalah
+Reserved Font Name, versi ini memakai nama Pesagi.
+
+26 Des 2026 (Mahesa Muhammad Elba) Pesagi versi 1.0
+- Glif aksara dipindah dari slot huruf Latin ke Area Penggunaan Pribadi U+E200–U+E234
+  dengan urutan usulan Unicode aksara Lampung (L2/25-247, blok U+1E700)
+- Slot huruf Latin dan fitur frac/clig font asli dibuang
+- Ditambah salinan tanda vokal di antara dua huruf (U+E230–U+E234) untuk suku tertutup
+- Ditambah tanda bulan (U+E21E)
+- Skala em diubah dari 2048 ke 1000
+
+N: Mahesa Muhammad Elba
+W: https://aksara.terus.in/lampung/
+D: Pengodean PUA dan bentuk posisi (Pesagi)
