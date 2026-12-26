@@ -1,0 +1,22 @@
+{
+  "name": "Alih Aksara Lampung",
+  "short_name": "Aksara Lampung",
+  "description": "Alih aksara Latin ke aksara Lampung (Had Lampung) dan sebaliknya.",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#8a5a00",
+  "icons": [
+    {
+      "src": "ikon/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
