@@ -359,7 +359,7 @@ FAQ = [
 ]
 PEMBUAT_TANYA = 'Siapa yang membuat alih aksara Lampung ini?'
 PEMBUAT_TEKS = ('Situs ini dibuat oleh Mahesa Muhammad Elba, yang juga membuat alih aksara Sunda, Jawa, Kawi, Bali, Batak, Rejang, Lontara, Burung, Jawi, Minangkabau, Pallawa, Incung, Bima, Kanayatn, Bilang-bilang, Sumbawa, Sunda Kuno, Lota, Gayo, Alifuru, dan Iban, '
-                'serta font Sunda Pasangan, Tambo Alam, Yupa, Tanjung Tanah, Sangaji Kai, Adil Talino, Elong Maliung, Lawas, Pakuan, Kelimutu, Lut Tawar, Nunusaku, dan Batang Ai.')
+                'serta font Sunda Pasangan, Tambo Alam, Yupa, Sangaji Kai, Adil Talino, Pakuan, Kelimutu, Lut Tawar, Nunusaku, dan Batang Ai.')
 
 daftar = []
 for i, (q, _, h) in enumerate(FAQ):
