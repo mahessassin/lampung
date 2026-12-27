@@ -1,0 +1,130 @@
+slug: nengen
+nama: Nengen dan suku tertutup
+label: nengen
+nama_panjang: Nengen dan suku tertutup: mematikan huruf dan tanda vokal yang pindah
+judul: Nengen Aksara Lampung: Mematikan Huruf dan Tanda Vokal di Antara Dua Huruf
+deskripsi: Pelajaran 4 belajar aksara Lampung: nengen untuk mematikan huruf, konsonan akhir selain n, ng, r, h, gugus konsonan di tengah kata, aturan tanda vokal yang pindah ke antara dua huruf pada suku tertutup, contoh kata, dan latihan interaktif. Gratis.
+ajarkan: Nengen dan suku tertutup aksara Lampung
+ringkas: <i>Nengen</i> mematikan huruf untuk konsonan akhir lainnya. Pada suku tertutup, tanda vokal pindah ke antara dua huruf.
+h1: Nengen dan suku tertutup
+lead: Konsonan akhir selain <i>n, ng, r, h</i> tidak punya anak huruf. Konsonan itu ditulis dengan hurufnya sendiri, lalu dimatikan dengan <b>nengen</b> <span class="aks" data-aks="k"></span>.
+=== isi
+  <section>
+    <h2>Nengen mematikan huruf</h2>
+    <p>Huruf yang diberi nengen kehilangan vokal <i>a</i>-nya: <span class="aks" data-aks="ka"></span> dibaca <i>ka</i>, sedangkan <span class="aks" data-aks="k"></span> dibaca <i>k</i> saja. Aksara Lampung tidak memakai pasangan seperti aksara Jawa, jadi nengen juga dipakai di tengah kata.</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="sanak" data-sorot="&#xE21C;"><i>sana<mark>k</mark></i><small>saudara</small></span>
+      <span class="kata" data-w="adat" data-sorot="&#xE21C;"><i>ada<mark>t</mark></i></span>
+      <span class="kata" data-w="lampu" data-sorot="&#xE21C;"><i>la<mark>m</mark>pu</i></span>
+      <span class="kata" data-w="Lampung" data-sorot="&#xE21C;"><i>La<mark>m</mark>pung</i></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tanda vokal pindah ke antara huruf</h2>
+    <p>Ini aturan khas aksara Lampung. Pada suku tertutup, yaitu huruf + huruf bernengen, <b>tanda vokal tidak ditulis pada huruf pertama</b>. Tanda itu pindah ke antara kedua huruf.</p>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Susunan</th></tr></thead>
+      <tbody>
+        <tr><td><i>tip</i></td><td class="aks" data-aks="tip"></td><td>ta · ulan i (di antara) · pa + nengen</td></tr>
+        <tr><td><i>batik</i></td><td class="aks" data-aks="batik"></td><td>ba · ta · ulan i (di antara) · ka + nengen</td></tr>
+        <tr><td><i>tapis</i></td><td class="aks" data-aks="tapis"></td><td>ta · pa · ulan i (di antara) · sa + nengen</td></tr>
+        <tr><td><i>juluk</i></td><td class="aks" data-aks="juluk"></td><td>ja + bitan u · la · bitan u (di antara) · ka + nengen</td></tr>
+        <tr><td><i>adek</i></td><td class="aks" data-aks="adek"></td><td>a · da · bicek (di antara) · ka + nengen</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Bandingkan.</b> Pada <i>tapi</i> <span class="aks" data-aks="tapi"></span>, ulan ada di atas <i>pa</i>. Pada <i>tapis</i> <span class="aks" data-aks="tapis"></span>, suku <i>pis</i> tertutup oleh <i>s</i>, jadi ulan pindah ke antara <i>pa</i> dan <i>sa</i>. Untuk <i>n, ng, r, h</i> tidak perlu nengen. Anak hurufnya langsung dipasang, dan tanda vokalnya tetap di tempat biasa.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="perlu">
+      <div class="latihan-kepala"><h3>1 · Perlu nengen atau tidak?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>2 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis kata dengan konsonan akhir, misalnya <i>kain tapis</i>, lalu lihat di alat ke mana tanda vokalnya pindah.</p>
+      <a class="tombol" href="../../?teks=kain%20tapis#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraLampung;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const arti = ([, a]) => a ? ` (${a})` : '';
+
+  // Perlu nengen? Kata yang berakhir konsonan
+  const AKHIR = [['bulan', false, 'datas'], ['sanak', true], ['tulang', false, 'tekelubang'], ['adat', true], ['pagar', false, 'rejenjung'], ['batik', true],
+    ['rumah', false, 'keleniah'], ['tapis', true], ['hutan', false, 'datas'], ['juluk', true], ['tikar', false, 'rejenjung'], ['kilat', true], ['murah', false, 'keleniah'], ['hidup', true]];
+  latihan(document.getElementById('perlu'), {
+    jumlah: 8,
+    buat: () => {
+      const [w, perlu, tanda] = pilih(AKHIR), z = w.slice(-1);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Huruf terakhir ${w} adalah ${z}. Bagaimana menulisnya?`,
+        pilihan: [{ isi: `huruf ${z}a + nengen`, benar: perlu }, { isi: 'anak huruf akhir', benar: !perlu }],
+        pujian: perlu ? `Benar! ${z} tidak punya anak huruf, jadi ditulis ${z}a + nengen: ${aks(w)}.` : `Benar! ${z} ditulis dengan ${tanda}: ${aks(w)}.`,
+        koreksi: perlu ? `Belum tepat. ${z} tidak punya anak huruf, jadi ditulis ${z}a + nengen: ${aks(w)}.` : `Belum tepat. ${z} punya anak huruf sendiri, ${tanda}: ${aks(w)}.`
+      };
+    }
+  });
+
+  const KATA = [['sanak', 'saudara'], ['adat'], ['lampu'], ['Lampung'], ['tip'], ['batik'], ['tapis', 'kain tenun Lampung'], ['juluk', 'gelar adat'], ['adek', 'gelar adat'],
+    ['kilat'], ['hidup'], ['sabtu'], ['gelap'], ['bambu'], ['pintu'], ['dapur'], ['sambal']];
+  const ubah = w => {
+    if (Math.random() < .5) {
+      const pos = [...w.matchAll(/(?<=[aiueo])[kpstmlb](?=[^aiueo]|$)/g)];
+      if (pos.length) { const p = pilih(pos); return w.slice(0, p.index) + pilih(['k', 't', 'p', 's', 'n', 'ng', ''].filter(x => x !== p[0])) + w.slice(p.index + 1); }
+    }
+    const v = [...w.matchAll(/[aiueo]/g)], m = pilih(v);
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'e', 'o'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 80; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="aks" lang="ljp-Qaaa">${aks(w)}</span>`,
+        ket: 'Kata ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}${arti(k)}.`,
+        koreksi: `Belum tepat. Dibaca ${w}${arti(k)}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan aksara Lampung untuk ${w}?`,
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: aks(x), aks: true, benar: x === w, label: x })),
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });
