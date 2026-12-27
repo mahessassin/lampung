@@ -1,0 +1,22 @@
+slug: lampung
+nama: Lampung
+sebut: aksara Lampung
+lang: ljp-Qaaa
+menu_anchor: kata-lampung
+menu_nama: Kata Lampung
+kredit: Aksara Lampung ditampilkan dengan font <a href="NAIK/fonts/Pesagi-Regular.ttf">Pesagi</a>, turunan font Lampung karya Ridwan Maulana (SIL Open Font License 1.1), di Area Penggunaan Pribadi Unicode.
+kicker: lampung
+kicker_pelajaran: ka ga nga
+h1: Belajar aksara <i>Lampung</i>
+lead: Had Lampung, aksara dari Sai Bumi Ruwa Jurai. Dari mengenal <i>ka ga nga</i> sampai membaca <i>Sang Bumi Ruwa Jurai</i>.
+judul: Belajar Aksara Lampung (Had Lampung) dari Dasar: Huruf Induk, Anak Huruf, dan Latihan Gratis
+deskripsi: Belajar membaca dan menulis aksara Lampung (Had Lampung) dari dasar: kelabai surat, anak huruf (ulan, bicek, bitan), tanda akhir, nengen, sampai membaca Sang Bumi Ruwa Jurai. {N} pelajaran gratis dengan contoh dan latihan interaktif.
+og_desk: Pelajaran gratis aksara Lampung (Had Lampung) dengan contoh dan latihan interaktif.
+kursus_desk: Pelajaran gratis membaca dan menulis aksara Lampung (Had Lampung): huruf induk, anak huruf vokal, tanda akhir datas, tekelubang, rejenjung, keleniah, tekelingai, tekelungau, nengen, sampai membaca Sang Bumi Ruwa Jurai dan piil pesenggiri, dengan latihan interaktif.
+=== isi
+    <p><b>Aksara Lampung</b>, disebut juga <b>Had Lampung</b> atau <b>Surat Lampung</b>, adalah aksara orang Lampung di Sumatra bagian selatan. Dulu ditulis di bambu, kulit kayu, dan tanduk. Aksara ini turunan aksara Kawi dan sekeluarga dengan aksara <a href="../../rejang/">Rejang</a> dan <a href="../../incung/">Incung</a>. Sampai sekarang aksara Lampung diajarkan sebagai muatan lokal di sekolah-sekolah di Provinsi Lampung.</p>
+    <p>Aksara Lampung bersifat <b>silabis</b>: setiap huruf induk (<i>kelabai surat</i>) sudah berbunyi <i>a</i>. Bunyi lain dibentuk dengan <b>anak huruf</b> (<i>benah surat</i>), dan huruf dimatikan dengan <b>nengen</b>.</p>
+    <div class="catatan">
+      <p><b>Tentang ejaan dan bentuk.</b> Pelajaran ini mengikuti bentuk baku hasil musyawarah 1985 yang diajarkan di sekolah, sama seperti alat alih aksara. Seperti di alat, <i>e</i> berarti e pepet (seperti dalam <i>sepeda</i>) dan <i>é</i> berarti e taling (seperti dalam <i>méja</i>). Kalau sulit mengetik é, ketik <i>.e</i>.</p>
+      <p><b>Tentang font.</b> Aksara Lampung belum ada di Unicode, jadi situs ini memakai font <b>Pesagi</b> di Area Penggunaan Pribadi. Teks aksara yang disalin dari sini tampil sebagai kotak di tempat lain kalau fontnya belum terpasang.</p>
+    </div>

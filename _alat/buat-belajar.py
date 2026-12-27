@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-# Membangun halaman Belajar aksara Lampung (belajar/index.html dan belajar/<slug>/index.html)
-# dari isi pelajaran di _alat/belajar/NN-slug.html.
+# Membangun halaman Belajar (belajar/index.html dan belajar/<slug>/index.html)
+# dari isi pelajaran di _alat/belajar/NN-slug.html dan data kursus di _alat/belajar/kursus.txt.
+# Merek, warna tema, dan font yang dimuat lebih dulu diambil dari index.html.
 #
 # Format berkas isi:
 #   kunci: nilai            (satu per baris: slug, nama, judul, deskripsi, ajarkan, h1, lead, ringkas, label)
@@ -10,7 +11,6 @@ import os, re, json, glob, html
 
 AKAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SUMBER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'belajar')
-SITUS = 'https://aksara.terus.in/lampung'
 
 
 def baca(p):
@@ -26,12 +26,21 @@ def baca(p):
     return d
 
 
+K = baca(os.path.join(SUMBER, 'kursus.txt'))
+SITUS = 'https://aksara.terus.in/' + K['slug']
+_IDX = open(os.path.join(AKAR, 'index.html'), encoding='utf-8').read()
+MEREK = re.search(r'<a class="merek"[^>]*><span class="aks"[^>]*>([^<]*)</span>', _IDX).group(1)
+TERANG = re.search(r'theme-color" content="([^"]+)" media="\(prefers-color-scheme: light', _IDX).group(1)
+GELAP = re.search(r'theme-color" content="([^"]+)" media="\(prefers-color-scheme: dark', _IDX).group(1)
+PRELOAD = re.search(r"@font-face\{font-family:'[^']+';src:url\('(fonts/[^'?]+)", _IDX).group(1)
+NAMA, SEBUT, LANG = K['nama'], K['sebut'], K['lang']      # mis. 'Incung', 'aksara Incung', 'kvr-Rjng'
+JUDUL_B = ' '.join(w[0].upper() + w[1:] for w in SEBUT.split(' '))
 PEL = [baca(p) for p in sorted(glob.glob(os.path.join(SUMBER, '[0-9][0-9]-*.html')))]
 for i, p in enumerate(PEL):
     p['no'] = i + 1
 N = len(PEL)
 import subprocess
-TERIMA = subprocess.run(['node', '-e', 'process.stdout.write(require(process.argv[1]).alihAksara("Terima kasih"))', os.path.join(AKAR, 'transliterasi.js')], capture_output=True, text=True).stdout
+TERIMA = subprocess.run(['node', '-e', 'process.stdout.write(require(process.argv[1]).alihAksara(process.argv[2]))', os.path.join(AKAR, 'transliterasi.js'), K.get('terima', 'Terima kasih')], capture_output=True, text=True).stdout
 assert TERIMA
 polos = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
 
@@ -39,11 +48,11 @@ polos = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
 def nav(naik, aktif_daftar):
     cur = ' aria-current="page"' if aktif_daftar else ' aria-current="true"'
     return f'''  <nav class="atas" aria-label="Utama">
-    <a class="merek" href="{naik}"><span class="aks" aria-hidden="true"></span>Alih aksara Lampung</a>
+    <a class="merek" href="{naik}"><span class="aks" aria-hidden="true">{MEREK}</span>Alih aksara {NAMA}</a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="garis-buka" d="M4 7h16M4 12h16M4 17h16"/><path class="garis-tutup" d="M6 6l12 12M18 6 6 18"/></svg></button>
     <ul id="menu-utama">
       <li class="teks"><a href="{naik}#gambar">Gambar</a></li>
-      <li class="teks"><a href="{naik}#kata-lampung">Kata Lampung</a></li>
+      <li class="teks"><a href="{naik}#{K['menu_anchor']}">{K['menu_nama']}</a></li>
       <li class="teks"><a href="{naik}dokumen/">Dokumen</a></li>
       <li class="teks"><a href="{naik}belajar/"{cur}>Belajar</a></li>
       <li class="teks"><a href="{naik}../jawa/">Aksara Jawa</a></li>
@@ -54,8 +63,8 @@ def nav(naik, aktif_daftar):
 
 def kaki(naik):
     return f'''<footer><div class="wrap sempit">
-  <span class="aks" lang="ljp-Qaaa">{TERIMA}</span>
-  Bagian dari <a href="{naik}">Alih aksara Lampung</a>, dibuat oleh <a href="https://github.com/mahessassin">Mahesa Muhammad Elba</a>. Aksara Lampung ditampilkan dengan font <a href="{naik}fonts/Pesagi-Regular.ttf">Pesagi</a>, turunan font Lampung karya Ridwan Maulana (SIL Open Font License 1.1), di Area Penggunaan Pribadi Unicode.
+  <span class="aks" lang="{LANG}">{TERIMA}</span>
+  Bagian dari <a href="{naik}">Alih aksara {NAMA}</a>, dibuat oleh <a href="https://github.com/mahessassin">Mahesa Muhammad Elba</a>. {K['kredit'].replace('NAIK/', naik)}
 </div></footer>'''
 
 
@@ -70,8 +79,8 @@ def kepala_html(judul, deskripsi, url, og_judul, og_desk, jenis, naik, ld):
 <meta name="author" content="Mahesa Muhammad Elba">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f3ead7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a140b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{TERANG}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{GELAP}" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="{naik}ikon/favicon-32.png">
 <link rel="apple-touch-icon" href="{naik}ikon/apple-touch-icon.png">
 <meta property="og:type" content="{jenis}">
@@ -82,7 +91,7 @@ def kepala_html(judul, deskripsi, url, og_judul, og_desk, jenis, naik, ld):
 <meta property="og:description" content="{html.escape(og_desk)}">
 <meta property="og:image" content="{SITUS}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{naik}fonts/Pesagi-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{naik}{PRELOAD}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,8 +117,8 @@ for p in PEL:
          "url": url, "inLanguage": "id", "learningResourceType": "Pelajaran", "educationalLevel": "Pemula",
          "teaches": p['ajarkan'], "position": no, "isAccessibleForFree": True, "author": PENULIS, "isPartOf": {"@id": KURSUS}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Alih aksara Lampung", "item": f'{SITUS}/'},
-            {"@type": "ListItem", "position": 2, "name": "Belajar aksara Lampung", "item": f'{SITUS}/belajar/'},
+            {"@type": "ListItem", "position": 1, "name": f"Alih aksara {NAMA}", "item": f'{SITUS}/'},
+            {"@type": "ListItem", "position": 2, "name": f"Belajar {SEBUT}", "item": f'{SITUS}/belajar/'},
             {"@type": "ListItem", "position": 3, "name": polos(p['nama'])}]}]}
     sebelum = PEL[no - 2] if no > 1 else None
     sesudah = PEL[no] if no < N else None
@@ -119,13 +128,13 @@ for p in PEL:
     pager += (f'    <a class="kanan" href="../{sesudah["slug"]}/"><small>Pelajaran {no + 1} →</small>{sesudah["nama"]}</a>\n' if sesudah
               else '    <a class="kanan" href="../"><small>Selesai →</small>Kembali ke daftar pelajaran</a>\n')
     pager += '  </nav>'
-    h = kepala_html(f'{polos(p["judul"])} · Belajar Aksara Lampung', p['deskripsi'], url, polos(p['nama_panjang']),
-                    f'Pelajaran {no} belajar aksara Lampung, dengan contoh kata dan latihan interaktif.', 'article', naik, ld)
+    h = kepala_html(f'{polos(p["judul"])} · Belajar {JUDUL_B}', p['deskripsi'], url, polos(p['nama_panjang']),
+                    f'Pelajaran {no} belajar {SEBUT}, dengan contoh kata dan latihan interaktif.', 'article', naik, ld)
     h += f'''
 <header><div class="wrap">
 {nav(naik, False)}
-  <p class="jejak"><a href="../">Belajar aksara Lampung</a> › Pelajaran {no}</p>
-  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="ka ga nga"></span> Pelajaran {no} dari {N}</p>
+  <p class="jejak"><a href="../">Belajar {SEBUT}</a> › Pelajaran {no}</p>
+  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="{K.get('kicker_pelajaran', K['kicker'])}"></span> Pelajaran {no} dari {N}</p>
   <h1>{p['h1']}</h1>
   <p class="lead">{p['lead']}</p>
 </div></header>
@@ -153,38 +162,31 @@ for p in PEL:
 url = f'{SITUS}/belajar/'
 naik = '../'
 ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "Course", "@id": KURSUS, "name": "Belajar aksara Lampung dari dasar",
-     "description": "Pelajaran gratis membaca dan menulis aksara Lampung (Had Lampung): huruf induk, anak huruf vokal, tanda akhir datas, tekelubang, rejenjung, keleniah, tekelingai, tekelungau, nengen, sampai membaca Sang Bumi Ruwa Jurai dan piil pesenggiri, dengan latihan interaktif.",
+    {"@type": "Course", "@id": KURSUS, "name": f"Belajar {SEBUT} dari dasar",
+     "description": K['kursus_desk'],
      "url": url, "inLanguage": "id", "educationalLevel": "Pemula", "isAccessibleForFree": True,
      "provider": {**PENULIS, "url": f'{SITUS}/'},
      "hasPart": [{"@type": "LearningResource", "name": polos(p['nama_panjang']), "url": f'{SITUS}/belajar/{p["slug"]}/', "position": p['no']} for p in PEL]},
     {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Alih aksara Lampung", "item": f'{SITUS}/'},
-        {"@type": "ListItem", "position": 2, "name": "Belajar aksara Lampung"}]}]}
-h = kepala_html('Belajar Aksara Lampung (Had Lampung) dari Dasar: Huruf Induk, Anak Huruf, dan Latihan Gratis',
-                f'Belajar membaca dan menulis aksara Lampung (Had Lampung) dari dasar: kelabai surat, anak huruf (ulan, bicek, bitan), tanda akhir, nengen, sampai membaca Sang Bumi Ruwa Jurai. {N} pelajaran gratis dengan contoh dan latihan interaktif.',
-                url, 'Belajar aksara Lampung dari dasar', 'Pelajaran gratis aksara Lampung (Had Lampung) dengan contoh dan latihan interaktif.', 'website', naik, ld)
+        {"@type": "ListItem", "position": 1, "name": f"Alih aksara {NAMA}", "item": f'{SITUS}/'},
+        {"@type": "ListItem", "position": 2, "name": f"Belajar {SEBUT}"}]}]}
+h = kepala_html(K['judul'], K['deskripsi'].replace('{N}', str(N)), url, f'Belajar {SEBUT} dari dasar', K['og_desk'], 'website', naik, ld)
 butir = '\n'.join(
     f'      <li><a href="{p["slug"]}/"><span class="no">{p["no"]}</span><span><b>{p["nama"]}{(" <span class=" + chr(34) + "aks" + chr(34) + " data-aks=" + chr(34) + p["label"] + chr(34) + "></span>") if p.get("label") else ""}</b><small>{p["ringkas"]}</small></span><span class="label">Mulai</span></a></li>'
     for p in PEL)
 h += f"""
 <header><div class="wrap">
 {nav(naik, True)}
-  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="lampung"></span> Pelajaran gratis</p>
-  <h1>Belajar aksara <i>Lampung</i></h1>
-  <p class="lead">Had Lampung, aksara dari Sai Bumi Ruwa Jurai. Dari mengenal <i>ka ga nga</i> sampai membaca <i>Sang Bumi Ruwa Jurai</i>. Setiap pelajaran singkat, disertai contoh kata dan <b>latihan yang langsung diperiksa</b>.</p>
+  <p class="kicker"><span class="aks" aria-hidden="true" data-aks="{K['kicker']}"></span> Pelajaran gratis</p>
+  <h1>{K['h1']}</h1>
+  <p class="lead">{K['lead']} Setiap pelajaran singkat, disertai contoh kata dan <b>latihan yang langsung diperiksa</b>.</p>
 </div></header>
 
 <main><div class="wrap sempit">
 
   <section>
     <h2>Sebelum mulai</h2>
-    <p><b>Aksara Lampung</b>, disebut juga <b>Had Lampung</b> atau <b>Surat Lampung</b>, adalah aksara orang Lampung di Sumatra bagian selatan. Dulu ditulis di bambu, kulit kayu, dan tanduk. Aksara ini turunan aksara Kawi dan sekeluarga dengan aksara <a href="../../rejang/">Rejang</a> dan <a href="../../incung/">Incung</a>. Sampai sekarang aksara Lampung diajarkan sebagai muatan lokal di sekolah-sekolah di Provinsi Lampung.</p>
-    <p>Aksara Lampung bersifat <b>silabis</b>: setiap huruf induk (<i>kelabai surat</i>) sudah berbunyi <i>a</i>. Bunyi lain dibentuk dengan <b>anak huruf</b> (<i>benah surat</i>), dan huruf dimatikan dengan <b>nengen</b>.</p>
-    <div class="catatan">
-      <p><b>Tentang ejaan dan bentuk.</b> Pelajaran ini mengikuti bentuk baku hasil musyawarah 1985 yang diajarkan di sekolah, sama seperti alat alih aksara. Seperti di alat, <i>e</i> berarti e pepet (seperti dalam <i>sepeda</i>) dan <i>é</i> berarti e taling (seperti dalam <i>méja</i>). Kalau sulit mengetik é, ketik <i>.e</i>.</p>
-      <p><b>Tentang font.</b> Aksara Lampung belum ada di Unicode, jadi situs ini memakai font <b>Pesagi</b> di Area Penggunaan Pribadi. Teks aksara yang disalin dari sini tampil sebagai kotak di tempat lain kalau fontnya belum terpasang.</p>
-    </div>
+{K['isi']}
   </section>
 
   <section>
@@ -192,12 +194,12 @@ h += f"""
     <ol class="daftar">
 {butir}
     </ol>
-    <div class="catatan"><p><b>Ingin menulis lebih panjang?</b> Pakai <a href="../dokumen/">Dokumen aksara Lampung</a>: tulis dalam huruf Latin, aksaranya langsung jadi di kertas dan bisa dicetak atau disimpan sebagai PDF.</p></div>
+    <div class="catatan"><p><b>Ingin menulis lebih panjang?</b> Pakai <a href="../dokumen/">Dokumen {SEBUT}</a>: tulis dalam huruf Latin, aksaranya langsung jadi di kertas dan bisa dicetak atau disimpan sebagai PDF.</p></div>
   </section>
 
   <section>
     <div class="coba">
-      <p><b>Sudah tahu dasarnya?</b> Langsung ubah tulisan Latin ke aksara Lampung, lengkap dengan uraian tiap suku kata.</p>
+      <p><b>Sudah tahu dasarnya?</b> Langsung ubah tulisan Latin ke {SEBUT}, lengkap dengan uraian {K.get('uraian', 'tiap suku kata')}.</p>
       <a class="tombol" href="../#alat">Buka alat alih aksara →</a>
     </div>
   </section>
