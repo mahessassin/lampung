@@ -461,8 +461,6 @@ rep('/* Paribasan */', '/* Kepala bagian kata Lampung */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 import motif
-rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
-    'h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}\nh3 .aks{flex-shrink:0}\n@media (max-width:640px){h3:has(small){flex-wrap:wrap;row-gap:4px}h3 small{flex-basis:100%;margin-left:0}}')
 s = motif.pasang(s, 'lampung', '#22140f')
 rep('.lead{', '.lead a{color:var(--aksen)}\n#lbl-kanan+.aks{margin-left:8px}\n.lead{')
 assert not re.search(r'AksaraIban|AksaraAlifuru|BatangAi|E1C0|Sarawak|Dunging|[Pp]ua kumbu|Urup|Kenyalang|Selamat datai|Gawai', s), ('sisa Iban', re.findall(r'.{40}(?:AksaraIban|AksaraAlifuru|BatangAi|E1C0|Sarawak|Dunging|[Pp]ua kumbu|Urup|Kenyalang|Selamat datai|Gawai).{40}', s)[:5])
